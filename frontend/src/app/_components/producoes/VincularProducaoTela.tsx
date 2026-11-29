@@ -222,7 +222,7 @@ function VincularProducaoInterna({
 
       <form onSubmit={salvar} className="space-y-5">
         {/* Seção 1. Projeto de origem (UC07) */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <div className="mb-5 border-b border-slate-200 pb-4">
             <h2 className="text-lg font-bold text-slate-900">1. Projeto de origem</h2>
             <p className="mt-1 text-sm text-slate-500">
@@ -307,7 +307,7 @@ function VincularProducaoInterna({
         </section>
 
         {/* Seção 2. Autores (UC08 / RN04) */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
             <div>
               <h2 className="text-lg font-bold text-slate-900">2. Autores</h2>
@@ -351,7 +351,7 @@ function VincularProducaoInterna({
                 {autoresSelecionados.map((autor) => (
                   <span
                     key={autor.cpf}
-                    className="inline-flex items-center gap-2 rounded-full border border-sgpp-100 bg-sgpp-50 px-3 py-1.5 text-sm font-medium text-sgpp-800"
+                    className="inline-flex max-w-full items-center gap-2 rounded-full border border-sgpp-100 bg-sgpp-50 px-3 py-1.5 text-sm font-medium text-sgpp-800"
                   >
                     <span>{autor.nome}</span>
                     <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600">
@@ -401,26 +401,26 @@ function VincularProducaoInterna({
                 return (
                   <label
                     key={p.cpf}
-                    className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-sm transition-colors ${
+                    className={`flex cursor-pointer flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm transition-colors sm:flex-nowrap sm:gap-3 sm:px-4 ${
                       marcado ? "bg-sgpp-50/70" : "hover:bg-slate-50"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
                       <input
                         type="checkbox"
                         checked={marcado}
                         onChange={() => alternarAutor(p.cpf)}
-                        className="h-4 w-4 rounded accent-sgpp-700"
+                        className="h-4 w-4 shrink-0 rounded accent-sgpp-700"
                       />
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-medium text-slate-900">{p.nome}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="break-all text-xs text-slate-500 sm:break-normal">
                           {formatarCpf(p.cpf)}
                           {p.emailInstitucional ? ` · ${p.emailInstitucional}` : ""}
                         </p>
                       </div>
                     </div>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                    <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
                       {p.tipo}
                     </span>
                   </label>
@@ -435,7 +435,7 @@ function VincularProducaoInterna({
             </p>
           )}
 
-          <div className="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-4">
+          <div className="mt-6 flex flex-col-reverse gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end">
             <button type="button" onClick={limparSelecao} className={btnSecundario}>
               Limpar seleção
             </button>
@@ -448,7 +448,7 @@ function VincularProducaoInterna({
 
       {/* Tabela resumo das produções vinculadas ao projeto selecionado */}
       {projetoCodigo && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-lg font-semibold text-slate-900">
@@ -466,11 +466,11 @@ function VincularProducaoInterna({
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-100 text-slate-700">
                 <tr>
-                  <th className="px-3 py-2 font-semibold">Título</th>
-                  <th className="px-3 py-2 font-semibold">Tipo</th>
-                  <th className="px-3 py-2 font-semibold">Ano</th>
-                  <th className="px-3 py-2 font-semibold">Meio</th>
-                  <th className="px-3 py-2 font-semibold">Autores</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Título</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Tipo</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Ano</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Meio</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Autores</th>
                 </tr>
               </thead>
               <tbody>
@@ -517,7 +517,7 @@ function VincularProducaoInterna({
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg"
+          className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg sm:inset-x-auto sm:right-6 sm:bottom-6"
         >
           <Icon nome="checkCircle" className="h-5 w-5 shrink-0 text-emerald-600" />
           <span>{toastMensagem}</span>

@@ -116,8 +116,8 @@ function ParticipantesTelaInterna({ abaInicial }: { abaInicial: AbaAtiva }) {
       }
     >
       {/* Abas: Ver cadastrados | Cadastrar participante */}
-      <div className="border-b border-slate-200">
-        <div role="tablist" aria-label="Opções de participantes" className="flex gap-2">
+      <div className="overflow-x-auto border-b border-slate-200">
+        <div role="tablist" aria-label="Opções de participantes" className="flex min-w-max gap-2">
           <button
             type="button"
             role="tab"
@@ -125,7 +125,7 @@ function ParticipantesTelaInterna({ abaInicial }: { abaInicial: AbaAtiva }) {
             aria-selected={abaAtiva === "listar"}
             aria-controls="painel-listar"
             onClick={() => setAba("listar")}
-            className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
               abaAtiva === "listar"
                 ? "border-sgpp-700 text-sgpp-700"
                 : "border-transparent text-slate-600 hover:text-slate-900"
@@ -145,7 +145,7 @@ function ParticipantesTelaInterna({ abaInicial }: { abaInicial: AbaAtiva }) {
               aria-selected={abaAtiva === "cadastrar"}
               aria-controls="painel-cadastrar"
               onClick={() => setAba("cadastrar")}
-              className={`border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
                 abaAtiva === "cadastrar"
                   ? "border-sgpp-700 text-sgpp-700"
                   : "border-transparent text-slate-600 hover:text-slate-900"
@@ -181,7 +181,7 @@ function ParticipantesTelaInterna({ abaInicial }: { abaInicial: AbaAtiva }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg"
+          className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg sm:inset-x-auto sm:right-6 sm:bottom-6"
         >
           <Icon nome="checkCircle" className="h-5 w-5 shrink-0 text-emerald-600" />
           <span>Participante cadastrado</span>

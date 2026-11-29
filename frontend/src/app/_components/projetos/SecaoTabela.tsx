@@ -27,8 +27,8 @@ export default function SecaoTabela({
   children,
 }: Props) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-3 flex items-center justify-between">
+    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold text-slate-900">{titulo}</h2>
         {textoBotao &&
           (hrefBotao ? (
@@ -47,7 +47,7 @@ export default function SecaoTabela({
           <thead className="bg-slate-100 text-slate-700">
             <tr>
               {colunas.map((c, i) => (
-                <th key={`${i}-${c}`} className="px-3 py-2 font-semibold">
+                <th key={`${i}-${c}`} className="whitespace-nowrap px-3 py-2 font-semibold">
                   {c}
                 </th>
               ))}

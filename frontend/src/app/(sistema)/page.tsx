@@ -64,15 +64,15 @@ export default function DashboardPage() {
             {dados && (
                 <>
                     {dados.vencimentosProximos30Dias > 0 && !alertaFechado && (
-                        <div role="alert" className="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-900">
-                            <p className="flex items-center gap-2">
-                                <Icon nome="alert" className="h-5 w-5 text-amber-500" />
+                        <div role="alert" className="flex items-start justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-900 sm:items-center">
+                            <p className="flex items-start gap-2 sm:items-center">
+                                <Icon nome="alert" className="mt-0.5 h-5 w-5 shrink-0 text-amber-500 sm:mt-0" />
                                 <span>
                                     <strong>Atenção:</strong> {dados.vencimentosProximos30Dias}{" "}
                                     {dados.vencimentosProximos30Dias === 1 ? "financiamento vence" : "financiamentos vencem"} nos próximos 30 dias.
                                 </span>
                             </p>
-                            <button type="button" onClick={() => setAlertaFechado(true)} aria-label="Fechar alerta" className="text-slate-600 hover:text-slate-900">
+                            <button type="button" onClick={() => setAlertaFechado(true)} aria-label="Fechar alerta" className="shrink-0 text-slate-600 hover:text-slate-900">
                                 <Icon nome="x" className="h-4 w-4" />
                             </button>
                         </div>
@@ -86,7 +86,7 @@ export default function DashboardPage() {
                     </section>
 
                     <section className="grid gap-4 lg:grid-cols-2">
-                        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900">Projetos por situação</h2>
                             <DonutChart
                                 dados={[
@@ -97,7 +97,7 @@ export default function DashboardPage() {
                             />
                         </div>
 
-                        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900">Financiamento por agência</h2>
                             <BarrasHorizontais
                                 dados={dados.financiamentoPorAgencia.map((f) => ({ rotulo: f.agencia, valor: f.valor }))}
@@ -106,8 +106,8 @@ export default function DashboardPage() {
                         </div>
                     </section>
 
-                    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <div className="mb-4 flex items-center justify-between">
+                    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                             <h2 className="text-lg font-semibold text-slate-900">Projetos recentes</h2>
                             <Link href="/projetos" className="text-sm text-blue-700 underline">Ver todos</Link>
                         </div>
@@ -115,23 +115,23 @@ export default function DashboardPage() {
                             <table className="w-full text-left text-sm">
                                 <thead className="bg-slate-100 text-slate-700">
                                     <tr>
-                                        <th className="px-3 py-2 font-semibold">Código</th>
-                                        <th className="px-3 py-2 font-semibold">Título</th>
-                                        <th className="px-3 py-2 font-semibold">Coordenador</th>
-                                        <th className="px-3 py-2 font-semibold">Situação</th>
-                                        <th className="px-3 py-2 font-semibold">Término</th>
+                                        <th className="whitespace-nowrap px-3 py-2 font-semibold">Código</th>
+                                        <th className="whitespace-nowrap px-3 py-2 font-semibold">Título</th>
+                                        <th className="whitespace-nowrap px-3 py-2 font-semibold">Coordenador</th>
+                                        <th className="whitespace-nowrap px-3 py-2 font-semibold">Situação</th>
+                                        <th className="whitespace-nowrap px-3 py-2 font-semibold">Término</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {dados.projetosRecentes.map((p) => (
                                         <tr key={p.codigo} className="border-b border-slate-100 last:border-0 even:bg-slate-50">
-                                            <td className="px-3 py-2.5">
+                                            <td className="whitespace-nowrap px-3 py-2.5">
                                                 <Link href={`/projetos/${encodeURIComponent(p.codigo)}`} className="text-blue-700 hover:underline">{p.codigo}</Link>
                                             </td>
                                             <td className="px-3 py-2.5">{p.titulo}</td>
                                             <td className="px-3 py-2.5">{p.coordenador_nome ?? "-"}</td>
-                                            <td className="px-3 py-2.5"><StatusBadge situacao={p.situacao} /></td>
-                                            <td className="px-3 py-2.5">{formatarMesAno(p.dataFim)}</td>
+                                            <td className="whitespace-nowrap px-3 py-2.5"><StatusBadge situacao={p.situacao} /></td>
+                                            <td className="whitespace-nowrap px-3 py-2.5">{formatarMesAno(p.dataFim)}</td>
                                         </tr>
                                     ))}
                                 </tbody>

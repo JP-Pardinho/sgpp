@@ -22,8 +22,8 @@ export default function PaginaSistema({ titulo, breadcrumb, acoes, children }: P
     <>
       <Header titulo={titulo} />
 
-      <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-3">
-        <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
+      <div className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-y-1 text-xs text-slate-500 sm:text-sm">
           {breadcrumb.map((item, i) => {
             const ultimo = i === breadcrumb.length - 1;
             return (
@@ -40,10 +40,10 @@ export default function PaginaSistema({ titulo, breadcrumb, acoes, children }: P
             );
           })}
         </nav>
-        {acoes && <div className="flex items-center gap-2">{acoes}</div>}
+        {acoes && <div className="flex flex-wrap items-center gap-2">{acoes}</div>}
       </div>
 
-      <main className="flex-1 space-y-5 p-6">{children}</main>
+      <main className="flex-1 space-y-4 p-4 sm:space-y-5 sm:p-6">{children}</main>
     </>
   );
 }

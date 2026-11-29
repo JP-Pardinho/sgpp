@@ -222,10 +222,10 @@ function VincularParticipanteInterna({ projetoInicial }: { projetoInicial: strin
       {/* Formulário superior de alocação */}
       <form
         onSubmit={salvar}
-        className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
       >
         <div className="mb-5 border-b border-slate-200 pb-4">
-          <h2 className="text-xl font-bold text-slate-900">Vincular participante ao projeto</h2>
+          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Vincular participante ao projeto</h2>
           <p className="mt-1 text-sm text-slate-500">
             Selecione o projeto, o participante e sua função na equipe de pesquisa.
           </p>
@@ -372,7 +372,7 @@ function VincularParticipanteInterna({ projetoInicial }: { projetoInicial: strin
           </p>
         )}
 
-        <div className="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-4">
+        <div className="mt-6 flex flex-col-reverse gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end">
           <button type="button" onClick={limparCamposVinculo} className={btnSecundario}>
             Limpar
           </button>
@@ -384,7 +384,7 @@ function VincularParticipanteInterna({ projetoInicial }: { projetoInicial: strin
       </form>
 
       {/* Tabela inferior: Vínculos do projeto selecionado */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">
@@ -421,13 +421,13 @@ function VincularParticipanteInterna({ projetoInicial }: { projetoInicial: strin
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-100 text-slate-700">
                 <tr>
-                  <th className="px-3 py-2 font-semibold">Participante</th>
-                  <th className="px-3 py-2 font-semibold">CPF</th>
-                  <th className="px-3 py-2 font-semibold">Tipo</th>
-                  <th className="px-3 py-2 font-semibold">Função</th>
-                  <th className="px-3 py-2 font-semibold">Data de entrada</th>
-                  <th className="px-3 py-2 font-semibold">Data de saída</th>
-                  <th className="px-3 py-2 font-semibold">Ações</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Participante</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">CPF</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Tipo</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Função</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Data de entrada</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Data de saída</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Ações</th>
                 </tr>
               </thead>
               <tbody>
@@ -486,7 +486,7 @@ function VincularParticipanteInterna({ projetoInicial }: { projetoInicial: strin
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg"
+          className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg sm:inset-x-auto sm:right-6 sm:bottom-6"
         >
           <Icon nome="checkCircle" className="h-5 w-5 shrink-0 text-emerald-600" />
           <span>{toastMensagem}</span>

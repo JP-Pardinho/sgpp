@@ -18,8 +18,8 @@ export default function DonutChart({ dados }: { dados: Fatia[] }) {
   });
 
   return (
-    <div className="flex items-center gap-8">
-      <svg viewBox="0 0 100 100" className="h-36 w-36 -rotate-90" role="img" aria-label="Projetos por situação">
+    <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-8">
+      <svg viewBox="0 0 100 100" className="h-36 w-36 shrink-0 -rotate-90" role="img" aria-label="Projetos por situação">
         <circle cx="50" cy="50" r={raio} fill="none" stroke="#e2e8f0" strokeWidth="16" />
         {arcos.map((a) => (
           <circle
@@ -36,7 +36,7 @@ export default function DonutChart({ dados }: { dados: Fatia[] }) {
         ))}
       </svg>
 
-      <ul className="space-y-2 text-sm text-slate-700">
+      <ul className="w-full space-y-2 text-sm text-slate-700 sm:w-auto">
         {dados.map((d) => (
           <li key={d.rotulo} className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: d.cor }} />

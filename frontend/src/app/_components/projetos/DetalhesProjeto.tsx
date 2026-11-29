@@ -69,10 +69,10 @@ export default function DetalhesProjeto() {
             {dados && projeto && (
                 <>
                     {/* Cabeçalho do projeto */}
-                    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <div className="flex items-start justify-between gap-4">
+                    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                             <div>
-                                <h2 className="text-2xl font-bold text-slate-900">{projeto.titulo}</h2>
+                                <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{projeto.titulo}</h2>
                                 <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-700">
                                     <span>{projeto.codigo}</span>
                                     <span aria-hidden="true">•</span>
@@ -82,7 +82,7 @@ export default function DetalhesProjeto() {
                                     Coordenador: {projeto.coordenador_nome ?? "-"} · {formatarData(projeto.dataInicio)} a {formatarData(projeto.dataFim)}
                                 </p>
                             </div>
-                            <div className="flex shrink-0 gap-2">
+                            <div className="flex shrink-0 flex-wrap gap-2">
                                 <Link href="/projetos" className={btnSecundario}>Voltar</Link>
                                 {permissoes.gerenciarProjetos && (
                                     <Link
@@ -113,11 +113,11 @@ export default function DetalhesProjeto() {
                         {dados.equipe.map((m) => (
                             <tr key={m.cpf} className="border-b border-slate-100 last:border-0">
                                 <td className="px-3 py-2.5">{m.nome}</td>
-                                <td className="px-3 py-2.5">{m.tipo}</td>
-                                <td className="px-3 py-2.5">{m.funcao}</td>
-                                <td className="px-3 py-2.5">{formatarData(m.dataEntrada)}</td>
-                                <td className="px-3 py-2.5">{formatarData(m.dataSaida)}</td>
-                                {permissoes.gerenciarEquipes && <td className="px-3 py-2.5"><AcoesLinha /></td>}
+                                <td className="whitespace-nowrap px-3 py-2.5">{m.tipo}</td>
+                                <td className="whitespace-nowrap px-3 py-2.5">{m.funcao}</td>
+                                <td className="whitespace-nowrap px-3 py-2.5">{formatarData(m.dataEntrada)}</td>
+                                <td className="whitespace-nowrap px-3 py-2.5">{formatarData(m.dataSaida)}</td>
+                                {permissoes.gerenciarEquipes && <td className="whitespace-nowrap px-3 py-2.5"><AcoesLinha /></td>}
                             </tr>
                         ))}
                     </SecaoTabela>

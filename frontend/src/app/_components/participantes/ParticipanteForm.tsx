@@ -176,10 +176,10 @@ export default function ParticipanteForm({ participantesExistentes, onCadastrado
     <form
       onSubmit={salvar}
       noValidate
-      className="mx-auto w-full max-w-4xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+      className="mx-auto w-full max-w-4xl rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
     >
       <div className="mb-5 border-b border-slate-200 pb-4">
-        <h2 className="text-xl font-bold text-slate-900">Novo participante</h2>
+        <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Novo participante</h2>
         <p className="mt-1 text-sm text-slate-500">
           Preencha os dados institucionais para vincular pesquisadores ao sistema.
         </p>
@@ -402,7 +402,7 @@ export default function ParticipanteForm({ participantesExistentes, onCadastrado
         </p>
       )}
 
-      <div className="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-4">
+      <div className="mt-6 flex flex-col-reverse gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end">
         <button type="button" onClick={limparFormulario} className={btnSecundario}>
           Limpar
         </button>

@@ -277,10 +277,10 @@ function VincularFinanciamentoInterna({
         <form
           onSubmit={salvar}
           noValidate
-          className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+          className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
         >
           <div className="mb-5 border-b border-slate-200 pb-4">
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
               Vincular financiamento ao projeto
             </h2>
             <p className="mt-1 text-sm text-slate-500">
@@ -439,7 +439,7 @@ function VincularFinanciamentoInterna({
             </p>
           )}
 
-          <div className="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-4">
+          <div className="mt-6 flex flex-col-reverse gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end">
             <button type="button" onClick={limparCampos} className={btnSecundario}>
               Limpar
             </button>
@@ -451,7 +451,7 @@ function VincularFinanciamentoInterna({
         </form>
 
         {/* Card lateral: Saldo do financiamento */}
-        <aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <aside className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3">
             <h2 className="text-lg font-semibold text-slate-900">Saldo do financiamento</h2>
             <Icon nome="card" className="h-5 w-5 text-sgpp-700" />
@@ -537,7 +537,7 @@ function VincularFinanciamentoInterna({
       </div>
 
       {/* Tabela inferior: Projetos apoiados por este financiamento */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">
@@ -577,12 +577,12 @@ function VincularFinanciamentoInterna({
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-100 text-slate-700">
                 <tr>
-                  <th className="px-3 py-2 font-semibold">Código</th>
-                  <th className="px-3 py-2 font-semibold">Projeto</th>
-                  <th className="px-3 py-2 font-semibold">Tipo de vínculo</th>
-                  <th className="px-3 py-2 font-semibold">Valor destinado</th>
-                  <th className="px-3 py-2 font-semibold">% do total</th>
-                  <th className="px-3 py-2 font-semibold">Ações</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Código</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Projeto</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Tipo de vínculo</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Valor destinado</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">% do total</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-semibold">Ações</th>
                 </tr>
               </thead>
               <tbody>
@@ -653,7 +653,7 @@ function VincularFinanciamentoInterna({
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg"
+          className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg sm:inset-x-auto sm:right-6 sm:bottom-6"
         >
           <Icon nome="checkCircle" className="h-5 w-5 shrink-0 text-emerald-600" />
           <span>{toastMensagem}</span>

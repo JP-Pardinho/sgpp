@@ -30,7 +30,7 @@ export default function PermissaoGuard({ permissao, children }: Props) {
           { rotulo: "Acesso restrito" },
         ]}
       >
-        <section className="mx-auto max-w-xl rounded-xl border border-amber-200 bg-white p-6 text-center shadow-sm">
+        <section className="mx-auto max-w-xl rounded-xl border border-amber-200 bg-white p-5 text-center shadow-sm sm:p-6">
           <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-amber-50 text-amber-600">
             <Icon nome="shield" className="h-6 w-6" />
           </div>

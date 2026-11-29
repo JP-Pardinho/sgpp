@@ -152,10 +152,10 @@ export default function NovoFinanciamentoForm() {
       <form
         onSubmit={salvar}
         noValidate
-        className="mx-auto w-full max-w-4xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="mx-auto w-full max-w-4xl rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
       >
         <div className="mb-5 border-b border-slate-200 pb-4">
-          <h2 className="text-xl font-bold text-slate-900">Novo financiamento</h2>
+          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Novo financiamento</h2>
           <p className="mt-1 text-sm text-slate-500">
             Cadastre o edital ou termo de outorga antes de distribuir os recursos para os projetos.
           </p>
@@ -308,7 +308,7 @@ export default function NovoFinanciamentoForm() {
           </p>
         )}
 
-        <div className="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-4">
+        <div className="mt-6 flex flex-col-reverse gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end">
           <button type="button" onClick={limparFormulario} className={btnSecundario}>
             Limpar
           </button>
@@ -323,7 +323,7 @@ export default function NovoFinanciamentoForm() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg"
+          className="fixed inset-x-4 bottom-4 z-50 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-lg sm:inset-x-auto sm:right-6 sm:bottom-6 sm:gap-3"
         >
           <Icon nome="checkCircle" className="h-5 w-5 shrink-0 text-emerald-600" />
           <span>Financiamento cadastrado com sucesso</span>

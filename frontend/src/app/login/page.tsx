@@ -37,8 +37,8 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="grid min-h-screen place-items-center bg-[#f8f9ff] px-4">
-            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-md">
+        <div className="grid min-h-screen place-items-center bg-[#f8f9ff] px-4 py-6">
+            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-md sm:p-8">
                 <div className="flex flex-col items-center text-center">
                     <div className="grid h-12 w-12 place-items-center rounded-xl bg-sgpp-50 text-sgpp-700">
                         <Icon nome="landmark" className="h-6 w-6" />
@@ -69,7 +69,7 @@ export default function LoginPage() {
                     </div>
 
                     <div>
-                        <div className="mb-1 flex items-center justify-between">
+                        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
                             <label htmlFor="senha" className="text-xs font-semibold text-slate-900">
                                 Senha
                             </label>

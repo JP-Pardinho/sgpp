@@ -97,9 +97,9 @@ export default function ListaProducoesTela() {
       }
     >
       {/* Filtros */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="flex flex-wrap items-end gap-4">
-          <div className="min-w-60 flex-1">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_auto] lg:items-end">
+          <div>
             <label htmlFor="busca-producao" className="mb-1 block text-sm font-medium text-slate-900">
               Buscar por título, autor ou projeto
             </label>
@@ -112,7 +112,7 @@ export default function ListaProducoesTela() {
             />
           </div>
 
-          <div className="min-w-48 flex-1">
+          <div>
             <label htmlFor="filtro-tipo-prod" className="mb-1 block text-sm font-medium text-slate-900">
               Tipo de produção
             </label>
@@ -137,7 +137,7 @@ export default function ListaProducoesTela() {
               setBusca("");
               setTipoFiltro("");
             }}
-            className={btnContorno}
+            className={`${btnContorno} w-full sm:col-span-2 lg:col-span-1 lg:w-auto`}
           >
             Limpar filtros
           </button>
@@ -145,7 +145,7 @@ export default function ListaProducoesTela() {
       </section>
 
       {/* Tabela */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         {erro && (
           <p role="alert" className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">
             {erro}
@@ -160,13 +160,13 @@ export default function ListaProducoesTela() {
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-100 text-slate-700">
                   <tr>
-                    <th className="px-3 py-2 font-semibold">Título</th>
-                    <th className="px-3 py-2 font-semibold">Tipo</th>
-                    <th className="px-3 py-2 font-semibold">Ano</th>
-                    <th className="px-3 py-2 font-semibold">Meio</th>
-                    <th className="px-3 py-2 font-semibold">Projeto</th>
-                    <th className="px-3 py-2 font-semibold">Autores</th>
-                    {permissoes.gerenciarProducoes && <th className="px-3 py-2 font-semibold">Ações</th>}
+                    <th className="whitespace-nowrap px-3 py-2 font-semibold">Título</th>
+                    <th className="whitespace-nowrap px-3 py-2 font-semibold">Tipo</th>
+                    <th className="whitespace-nowrap px-3 py-2 font-semibold">Ano</th>
+                    <th className="whitespace-nowrap px-3 py-2 font-semibold">Meio</th>
+                    <th className="whitespace-nowrap px-3 py-2 font-semibold">Projeto</th>
+                    <th className="whitespace-nowrap px-3 py-2 font-semibold">Autores</th>
+                    {permissoes.gerenciarProducoes && <th className="whitespace-nowrap px-3 py-2 font-semibold">Ações</th>}
                   </tr>
                 </thead>
                 <tbody>
