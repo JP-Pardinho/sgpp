@@ -29,6 +29,11 @@ import type {
 const atraso = <T,>(valor: T, ms = 250) =>
   new Promise<T>((resolve) => setTimeout(() => resolve(valor), ms));
 
+export const CREDENCIAIS_MOCK_PADRAO = {
+  emailInstitucional: "test.email@ufes.br",
+  senha: "senha123",
+} as const;
+
 const participantes: Participante[] = [
   { cpf: "111.111.111-11", nome: "Prof. Carlos Mendes", emailInstitucional: "carlos.mendes@ufes.br", tipo: "Docente", perfilAcesso: "Coordenador" },
   { cpf: "222.222.222-22", nome: "Dra. Silvia das Dores Rissino", emailInstitucional: "silvia.rissino@ufes.br", tipo: "Docente", perfilAcesso: "Coordenador" },

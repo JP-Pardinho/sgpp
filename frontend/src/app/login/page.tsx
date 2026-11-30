@@ -4,13 +4,16 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Icon from "@/app/_components/ui/Icon";
 import { salvarSessao } from "@/lib/session";
-import { ApiError } from "@/services/api";
+import { ApiError, USE_MOCK } from "@/services/api";
 import { authService } from "@/services/authService";
+import { CREDENCIAIS_MOCK_PADRAO } from "@/services/mock";
 
 export default function LoginPage() {
     const router = useRouter();
-    const [email, setEmail] = useState("");
-    const [senha, setSenha] = useState("");
+    const [email, setEmail] = useState<string>(
+        USE_MOCK ? CREDENCIAIS_MOCK_PADRAO.emailInstitucional : "",
+    );
+    const [senha, setSenha] = useState<string>(USE_MOCK ? CREDENCIAIS_MOCK_PADRAO.senha : "");
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [lembrar, setLembrar] = useState(false);
     const [enviando, setEnviando] = useState(false);
