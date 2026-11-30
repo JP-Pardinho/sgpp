@@ -282,10 +282,10 @@ namespace sgpp.Services
             var digitos = ExtrairDigitos(cpfTrim);
             if (!CpfMatematicamenteValido(digitos))
             {
-                throw new ArgumentException("CPF inválido. Os dígitos verificadores não conferem.");
+                throw new ArgumentException("CPF inválido.");
             }
 
-            return FormatarCpf(digitos);
+            return FormatarCpf(cpfTrim);
         }
 
         private static bool CpfMatematicamenteValido(string digitos)

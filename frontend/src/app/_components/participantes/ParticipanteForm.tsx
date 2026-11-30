@@ -45,6 +45,7 @@ export default function ParticipanteForm({ participantesExistentes, onCadastrado
 
   const [salvando, setSalvando] = useState(false);
   const [erroEnvio, setErroEnvio] = useState<string | null>(null);
+  const [erroCpfServidor, setErroCpfServidor] = useState<string | null>(null);
 
   // RNF06: validações em tempo real
   const nomeTrim = nome.trim();
@@ -67,20 +68,21 @@ export default function ParticipanteForm({ participantesExistentes, onCadastrado
   const emailValidoDisponivel = emailTrim.length > 0 && !erroEmail;
 
   const cpfDigitos = somenteDigitos(cpf);
-  let erroCpf: string | null = null;
+  let erroCpfLocal: string | null = null;
   if (cpfDigitos.length === 11) {
     if (!validarCpf(cpf)) {
-      erroCpf = "CPF inválido. Verifique os dígitos informados.";
+      erroCpfLocal = "CPF inválido. Verifique os dígitos informados.";
     } else if (
       participantesExistentes.some((p) => somenteDigitos(p.cpf) === cpfDigitos)
     ) {
-      erroCpf = "Este CPF já está cadastrado.";
+      erroCpfLocal = "Este CPF já está cadastrado.";
     }
   } else if (tocado.cpf && cpfDigitos.length > 0) {
-    erroCpf = "CPF incompleto. Informe os 11 dígitos.";
+    erroCpfLocal = "CPF incompleto. Informe os 11 dígitos.";
   } else if (tocado.cpf && cpfDigitos.length === 0) {
-    erroCpf = "Informe o CPF.";
+    erroCpfLocal = "Informe o CPF.";
   }
+  const erroCpf = erroCpfLocal ?? erroCpfServidor;
   const cpfValidoDisponivel = cpfDigitos.length === 11 && !erroCpf;
 
   const erroTipo = tocado.tipo && !tipo ? "Selecione o tipo de participante." : null;
@@ -131,6 +133,7 @@ export default function ParticipanteForm({ participantesExistentes, onCadastrado
       confirmarSenha: false,
     });
     setErroEnvio(null);
+    setErroCpfServidor(null);
   }
 
   async function salvar(e: FormEvent) {
@@ -146,6 +149,7 @@ export default function ParticipanteForm({ participantesExistentes, onCadastrado
     if (!formularioValido || !tipo) return;
 
     setErroEnvio(null);
+    setErroCpfServidor(null);
     setSalvando(true);
 
     try {
@@ -160,9 +164,13 @@ export default function ParticipanteForm({ participantesExistentes, onCadastrado
       limparFormulario();
       onCadastrado(novo);
     } catch (err) {
-      setErroEnvio(
-        err instanceof Error ? err.message : "Não foi possível cadastrar o participante.",
-      );
+      const mensagem =
+        err instanceof Error ? err.message : "Não foi possível cadastrar o participante.";
+      if (/\bcpf\b/i.test(mensagem)) {
+        setErroCpfServidor(mensagem);
+      } else {
+        setErroEnvio(mensagem);
+      }
     } finally {
       setSalvando(false);
     }
@@ -253,7 +261,10 @@ export default function ParticipanteForm({ participantesExistentes, onCadastrado
             required
             maxLength={14}
             value={cpf}
-            onChange={(e) => setCpf(formatarCpf(e.target.value))}
+            onChange={(e) => {
+              setCpf(formatarCpf(e.target.value));
+              if (erroCpfServidor) setErroCpfServidor(null);
+            }}
             onBlur={() => setTocado((prev) => ({ ...prev, cpf: true }))}
             placeholder="000.000.000-00"
             aria-invalid={erroCpf ? true : undefined}
@@ -270,7 +281,7 @@ export default function ParticipanteForm({ participantesExistentes, onCadastrado
           {cpfValidoDisponivel && (
             <p id="ok-cpf" className="mt-1 flex items-center gap-1 text-xs text-emerald-700">
               <Icon nome="checkCircle" className="h-3.5 w-3.5" />
-              CPF válido
+              Formato válido
             </p>
           )}
         </div>
