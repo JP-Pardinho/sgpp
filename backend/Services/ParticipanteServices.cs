@@ -265,7 +265,7 @@ namespace sgpp.Services
             }
         }
 
-        // RNF06: Validação de formato de CPF (aceita CPFs fictícios com 11 dígitos)
+        // RNF06: Validação de formato e dígitos verificadores (cálculo matemático) do CPF
         private static string ValidarEFormatarCpf(string? cpf)
         {
             if (string.IsNullOrWhiteSpace(cpf))
@@ -280,7 +280,43 @@ namespace sgpp.Services
             }
 
             var digitos = ExtrairDigitos(cpfTrim);
+            if (!CpfMatematicamenteValido(digitos))
+            {
+                throw new ArgumentException("CPF inválido. Os dígitos verificadores não conferem.");
+            }
+
             return FormatarCpf(digitos);
+        }
+
+        private static bool CpfMatematicamenteValido(string digitos)
+        {
+            if (digitos.Length != 11 || digitos.All(c => c == digitos[0]))
+            {
+                return false;
+            }
+
+            var somaPrimeiroDigito = 0;
+            for (var i = 0; i < 9; i++)
+            {
+                somaPrimeiroDigito += (digitos[i] - '0') * (10 - i);
+            }
+
+            var restoPrimeiro = somaPrimeiroDigito % 11;
+            var primeiroDigitoVerificador = restoPrimeiro < 2 ? 0 : 11 - restoPrimeiro;
+            if ((digitos[9] - '0') != primeiroDigitoVerificador)
+            {
+                return false;
+            }
+
+            var somaSegundoDigito = 0;
+            for (var i = 0; i < 10; i++)
+            {
+                somaSegundoDigito += (digitos[i] - '0') * (11 - i);
+            }
+
+            var restoSegundo = somaSegundoDigito % 11;
+            var segundoDigitoVerificador = restoSegundo < 2 ? 0 : 11 - restoSegundo;
+            return (digitos[10] - '0') == segundoDigitoVerificador;
         }
 
         private static string ExtrairDigitos(string valor)
